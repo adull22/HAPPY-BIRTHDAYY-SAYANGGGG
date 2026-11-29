@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Day & Our Chapter ✨</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-velvet: #0b060d;
+            --bg-plum: #1a0b1e;
+            --gold-primary: #e5c158;
+            --gold-light: #fff0b8;
+            --gold-dark: #a67c1e;
+            --rose-accent: #ff6b9d;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(229, 193, 88, 0.28);
+            --text-main: #fdf8f5;
+            --text-muted: #cbbbc7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #28102e 0%, var(--bg-velvet) 55%, #060308 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Ambient Gold Dust & Petals Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Top Music Control */
+        .music-pill {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 100;
+            background: rgba(20, 10, 24, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            padding: 8px 16px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            color: var(--gold-light);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .music-pill:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Main Liquid Glass Card */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 520px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 34px 26px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 240, 184, 0.2);
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .step-section {
+            display: none;
+            animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .step-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Typography */
+        .badge-lux {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 50px;
+            background: rgba(229, 193, 88, 0.12);
+            border: 1px solid rgba(229, 193, 88, 0.35);
+            color: var(--gold-primary);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fff5d6 0%, var(--gold-primary) 55%, #d49b35 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        h2 {
+            font-size: 1.65rem;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin-bottom: 22px;
+        }
+
+        /* Buttons */
+        .btn-gold {
+            width: 100%;
+            padding: 15px 24px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f3d479 0%, #d4a036 100%);
+            color: #190d03;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(212, 160, 54, 0.35);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(212, 160, 54, 0.5);
+        }
+
+        .btn-glass {
+            width: 100%;
+            padding: 13px 20px;
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 10px;
+        }
+
+        .btn-glass:hover {
+            background: rgba(229, 193, 88, 0.14);
+            border-color: var(--gold-primary);
+        }
+
+        /* Step 1: VIP Envelope */
+        .envelope-box {
+            text-align: center;
+            padding: 26px 18px;
+            border-radius: 22px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px dashed rgba(229, 193, 88, 0.4);
+            margin-bottom: 22px;
+        }
+
+        .wax-seal {
+            width: 74px;
+            height: 74px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff7597, #9e193b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            box-shadow: 0 8px 24px rgba(158, 25, 59, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            animation: pulseSeal 2.2s infinite;
+        }
+
+        @keyframes pulseSeal {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.07);
+            }
+        }
+
+        /* Step 2: Funny Mood Booster + Photo */
+        .photo-frame {
+            position: relative;
+            width: 185px;
+            height: 185px;
+            margin: 0 auto 18px;
+            border-radius: 24px;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--gold-primary), #ff7597, var(--gold-dark));
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            display: block;
+        }
+
+        .upload-badge {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            background: #1c0f24;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            font-size: 0.72rem;
+            padding: 5px 10px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .mood-meter-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 15%;
+            background: linear-gradient(90deg, #ff6b9d, #e5c158, #6bffb8);
+            border-radius: 50px;
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .funny-pill-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .funny-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(229, 193, 88, 0.22);
+            color: var(--text-main);
+            padding: 10px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .funny-btn:hover {
+            background: rgba(229, 193, 88, 0.2);
+            transform: scale(1.03);
+        }
+
+        /* Step 3: Interactive Birthday Cake */
+        .cake-stage {
+            text-align: center;
+            padding: 28px 16px;
+            background: radial-gradient(circle at center, rgba(229, 193, 88, 0.12) 0%, transparent 70%);
+            border-radius: 22px;
+            margin-bottom: 20px;
+        }
+
+        .cake-visual {
+            font-size: 4.5rem;
+            cursor: pointer;
+            user-select: none;
+            display: inline-block;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .cake-visual:hover {
+            transform: scale(1.08);
+        }
+
+        .flame {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: -18px;
+            animation: flicker 0.35s infinite alternate;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: translateY(-15px) scale(0.3);
+            transition: all 0.5s ease;
+        }
+
+        @keyframes flicker {
+            from {
+                transform: rotate(-4deg) scale(0.96);
+            }
+
+            to {
+                transform: rotate(4deg) scale(1.05);
+            }
+        }
+
+        /* Step 4: Royal Confession Dashboard */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(229, 193, 88, 0.2);
+            margin-bottom: 18px;
+        }
+
+        .live-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: #7ef29d;
+            background: rgba(126, 242, 157, 0.1);
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+
+        .live-dot::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: #7ef29d;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #7ef29d;
+        }
+
+        .appreciation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(229, 193, 88, 0.18);
+            border-radius: 16px;
+            padding: 13px;
+        }
+
+        .app-card span {
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .app-card h4 {
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            margin-bottom: 3px;
+        }
+
+        .app-card p {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .love-letter-box {
+            background: linear-gradient(180deg, rgba(229, 193, 88, 0.08) 0%, rgba(255, 107, 157, 0.05) 100%);
+            border: 1px solid rgba(229, 193, 88, 0.3);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 20px;
+            font-size: 0.91rem;
+            line-height: 1.7;
+            color: #f7eef3;
+        }
+
+        .confession-actions {
+            display: flex;
+            gap: 10px;
+            position: relative;
+            min-height: 54px;
+        }
+
+        .btn-yes {
+            flex: 2;
+            padding: 15px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ff7597 0%, #e5c158 100%);
+            color: #160711;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 117, 151, 0.35);
+            transition: transform 0.25s ease;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.03);
+        }
+
+        .btn-shy {
+            flex: 1;
+            padding: 14px 10px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        /* Official Certificate Modal / View */
+        .certificate-box {
+            text-align: center;
+            padding: 24px 18px;
+            border: 2px solid var(--gold-primary);
+            border-radius: 22px;
+            background: radial-gradient(circle at top, rgba(229, 193, 88, 0.16), rgba(15, 7, 19, 0.9));
+            position: relative;
+        }
+
+        .cert-stamp {
+            margin: 14px auto;
+            display: inline-block;
+            padding: 8px 18px;
+            border: 2px solid #7ef29d;
+            color: #7ef29d;
+            border-radius: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transform: rotate(-3deg);
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(25, 13, 30, 0.95);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 0.86rem;
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+        }
+
+        .toast-msg.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Music Box Toggle -->
+    <button class="music-pill" id="music-toggle" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+        <span id="music-label">Putar Musik Box</span>
+    </button>
+
+    <div class="container">
+        <!-- STEP 1: LUXURY OPENING -->
+        <section id="step-1" class="step-section active">
+            <span class="badge-lux">Royal Birthday Edition</span>
+            <h1>Selamat Ulang Tahun, Orang Paling Spesial ✨</h1>
+            <p class="subtitle">
+                Hari ini bukan cuma kalender yang ganti angka, tapi hari perayaan lahirnya seseorang yang paling
+                berharga. Ada paket khusus VIP sebelum kita buka halaman berikutnya.
+            </p>
+            <div class="envelope-box">
+                <div class="wax-seal">👑</div>
+                <p style="font-size: 0.88rem; color: var(--gold-light); font-weight: 600;">
+                    Undangan Eksklusif & Rahasia
+                </p>
+                <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
+                    Klik segel di bawah untuk menyalakan musik & membuka kejutan
+                </p>
+            </div>
+            <button class="btn-gold" onclick="startExperience()">
+                Buka Undangan Spesial ✨
+            </button>
+        </section>
+
+        <!-- STEP 2: FUNNY MOOD BOOSTER 1000% -->
+        <section id="step-2" class="step-section">
+            <span class="badge-lux">Mood Booster Protocol 1000%</span>
+            <h2>Cek Radar Kebahagiaan Dulu! 😆</h2>
+
+            <div class="photo-frame">
+                <img id="cantik bgttt.jpeg" src="hihu.jpeg" alt="my bini.jpeg">
+                <label class="upload-badge" for="photo-input">📸 Ganti Foto</label>
+                <input type="file" id="photo-input" accept="image/*" style="display:none"
+                    onchange="previewPhoto(event)">
+            </div>
+
+            <div class="mood-meter-card">
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+                    <span>Level Mood Kamu:</span>
+                    <strong id="mood-percent" style="color: var(--gold-primary);">15% (Butuh Asupan Senyum)</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="mood-bar"></div>
+                </div>
+                <p id="funny-reaction" style="font-size: 0.82rem; color: var(--gold-light); min-height: 36px;">
+                    Klik tombol-tombol di bawah sampai tembus 1000% ya cantik!
+                </p>
+
+                <div class="funny-pill-grid">
+                    <button class="funny-btn"
+                        onclick="boostMood(250, 'Valid 100%! Cantiknya ngalahin cahaya surga & diskon tanggal kembar ✨')">✨
+                        Suntik Dosis Cantik</button>
+                    <button class="funny-btn"
+                        onclick="boostMood(300, 'Transfer senyum berhasil! Yang ngirim kodingan ini auto salting brutal 🤭')">🥰
+                        Klaim Senyum Manis</button>
+                    <button class="funny-btn"
+                        onclick="boostMood(250, 'Status: Bebas ngambek hari ini, semua salahku sudah dimaafkan otomatis 🏳️')">🛡️
+                        Anti Badmood Shield</button>
+                    <button class="funny-btn"
+                        onclick="boostMood(285, 'Voucher Unlimited: Bebas minta jajan, peluk, sama ditemenin kapan aja 🎟️')">🍫
+                        Voucher Jajan VIP</button>
+                </div>
+            </div>
+
+            <button class="btn-gold" id="btn-to-cake" onclick="goToStep(3)">
+                Lanjut ke Kue Ulang Tahun 🎂
+            </button>
+        </section>
+
+        <!-- STEP 3: INTERACTIVE CANDLE WISH -->
+        <section id="step-3" class="step-section">
+            <span class="badge-lux">Make A Wish</span>
+            <h2>Tutup Mata & Tiup Lilinnya 🕯️</h2>
+            <p class="subtitle">
+                Semoga semua doa baik yang kamu simpan diam-diam tahun ini dikabulkan satu per satu. Sentuh api lilinnya
+                untuk meniup!
+            </p>
+
+            <div class="cake-stage">
+                <div class="cake-visual" onclick="blowCandle()">
+                    <span class="flame" id="candle-flame">🔥</span>
+                    🎂
+                </div>
+                <p id="candle-hint" style="margin-top: 14px; font-size: 0.86rem; color: var(--gold-light);">
+                    👆 Ketuk api lilin di atas untuk meniupnya
+                </p>
+            </div>
+
+            <button class="btn-gold" id="btn-to-confession" style="display: none;" onclick="goToStep(4)">
+                Buka Satu Halaman Rahasia Terakhir 💌
+            </button>
+        </section>
+
+        <!-- STEP 4: ROYAL CONFESSION & APPRECIATION DASHBOARD -->
+        <section id="step-4" class="step-section">
+            <div class="dashboard-header">
+                <div>
+                    <span class="badge-lux" style="margin-bottom:4px;">Chapter One Dashboard</span>
+                    <h2 style="margin-bottom:0; font-size: 1.45rem;">Tentang Kamu & Kita</h2>
+                </div>
+                <div class="live-dot">Tulus 100%</div>
+            </div>
+
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;">
+                Sebelum pertanyaan pentingnya muncul, aku mau kamu tahu betapa berharganya kamu di mataku:
+            </p>
+
+            <!-- 4 Pillars of Appreciation -->
+            <div class="appreciation-grid">
+                <div class="app-card">
+                    <span>🌟</span>
+                    <h4>Kamu Itu Berharga</h4>
+                    <p>Kehadiranmu bikin hari-hari biasa terasa jauh lebih tenang dan punya alasan buat disyukuri.</p>
+                </div>
+                <div class="app-card">
+                    <span>🤍</span>
+                    <h4>Selalu Dihargai</h4>
+                    <p>Setiap cerita kecilmu, capekmu, dan ceriamu selalu punya tempat paling utama buat didengar.</p>
+                </div>
+                <div class="app-card">
+                    <span>🛡️</span>
+                    <h4>Rumah yang Aman</h4>
+                    <p>Kamu nggak perlu jadi orang lain. Jadi dirimu sendiri aja sudah lebih dari cukup buat bikin aku
+                        kagum.</p>
+                </div>
+                <div class="app-card">
+                    <span>💫</span>
+                    <h4>Prioritas Utama</h4>
+                    <p>Di hari ulang tahunmu ini, aku cuma ingin jadi orang yang ikut menjaga senyummu setiap hari.</p>
+                </div>
+            </div>
+
+            <div class="love-letter-box">
+                <p style="margin-bottom: 10px;">
+                    "Di hari spesial kelahiranmu ini, aku nggak mau cuma jadi penonton yang ngucapin selamat ulang tahun
+                    lalu selesai."
+                </p>
+                <p>
+                    Aku sayang sama kamu—dengan segala baikmu, lucumu, dan cara kamu bikin duniaku terasa hangat.
+                    <strong>Maukah kamu resmi jadi pacarku, dan jadikan hari ulang tahunmu ini sebagai Hari Pertama kita
+                        memulai cerita bersama?</strong> 💍✨
+                </p>
+            </div>
+
+            <div class="confession-actions" id="action-area">
+                <button class="btn-yes" onclick="acceptConfession()">
+                    Iya, Aku Mau Jadi Pacarmu! ❤️
+                </button>
+                <button class="btn-shy" id="btn-shy" onmouseover="dodgeButton()" onclick="dodgeButton()">
+                    Mikir dulu 🙈
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 5: OFFICIAL ANNIVERSARY & RELATIONSHIP CERTIFICATE -->
+        <section id="step-5" class="step-section">
+            <div class="certificate-box">
+                <span class="badge-lux">Official Royal Record</span>
+                <h2 style="font-size: 1.6rem;">Resmi Jadi Milik Bersama ❤️</h2>
+                <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 6px;">
+                    Selamat ulang tahun sekaligus selamat hari pertama kita!
+                </p>
+
+                <div class="cert-stamp">APPROVED & LOCKED IN 💍</div>
+
+                <div
+                    style="background: rgba(0,0,0,0.35); border-radius: 14px; padding: 14px; margin: 14px 0; text-align: left; font-size: 0.84rem; line-height: 1.7;">
+                    <div>📅 <strong>Tanggal Spesial:</strong> <span id="official-date"></span></div>
+                    <div>👑 <strong>Status:</strong> Resmi Pacaran (No Refund, No Cancel)</div>
+                    <div>💖 <strong>Janji Utama:</strong> Selalu menghargai, mencintai, dan menjaga senyummu setiap
+                        hari.</div>
+                    <div>📊 <strong>Level Kebahagiaan:</strong> <span style="color: #7ef29d; font-weight:700;">1000%
+                            MAXED OUT</span></div>
+                </div>
+
+                <button class="btn-gold" onclick="celebrateConfetti()">
+                    Rayakan Lagi 🎉✨
+                </button>
+                <button class="btn-glass" onclick="resetDemo()">
+                    Lihat Ulang Dari Awal 🔄
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast-msg" id="toast"></div>
+
+    <script>
+        /* ==========================================
+           1. NAVIGATION & STATE
+        ========================================== */
+        let moodScore = 15;
+        let candleBlown = false;
+        let shyCount = 0;
+
+        // Set tanggal hari ini secara otomatis
+        const today = new Date();
+        const options = {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'};
+        document.getElementById('official-date').textContent = today.toLocaleDateString('id-ID', options);
+
+        // Cek jika sudah diterima sebelumnya
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('official_couple_accepted') === 'true') {
+                goToStep(5);
+            }
+        });
+
+        function goToStep(stepNumber) {
+            document.querySelectorAll('.step-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('step-' + stepNumber).classList.add('active');
+        }
+
+        function startExperience() {
+            if (!isPlaying) toggleMusic();
+            goToStep(2);
+            celebrateConfetti();
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            toast.textContent = text;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        /* ==========================================
+           2. MOOD BOOSTER & PHOTO PREVIEW
+        ========================================== */
+        function boostMood(points, message) {
+            moodScore = Math.min(1000, moodScore + points);
+            const barWidth = Math.min(100, (moodScore / 1000) * 100);
+            document.getElementById('mood-bar').style.width = barWidth + '%';
+            document.getElementById('funny-reaction').textContent = message;
+
+            if (moodScore >= 1000) {
+                document.getElementById('mood-percent').textContent = '1000% (OVERLOAD CANTIK & BAHAGIA!)';
+                celebrateConfetti();
+                showToast('🎉 Mood sudah tembus 1000%!');
+            } else {
+                document.getElementById('mood-percent').textContent = moodScore + '% (Naik Terus!)';
+            }
+        }
+
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('partner-photo').src = e.target.result;
+                    showToast('📸 Foto terpasang! Makin cantik aja!');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        /* ==========================================
+           3. CANDLE INTERACTION
+        ========================================== */
+        function blowCandle() {
+            if (candleBlown) return;
+            candleBlown = true;
+            document.getElementById('candle-flame').classList.add('out');
+            document.getElementById('candle-hint').innerHTML = '✨ <strong>Yeay! Semoga semua harapan terbaikmu terwujud!</strong>';
+            document.getElementById('btn-to-confession').style.display = 'flex';
+            celebrateConfetti();
+            showToast('🎂 Selamat Ulang Tahun Sayang!');
+        }
+
+        /* ==========================================
+           4. CONFESSION DASHBOARD LOGIC
+        ========================================== */
+        function dodgeButton() {
+            const btn = document.getElementById('btn-shy');
+            const funnyPhrases = [
+                'Eits gak bisa 😜',
+                'Tombol ini rusak 😂',
+                'Pencet yang kiri aja ❤️',
+                'Yakin nolak orang tulus? 🥺',
+                'Error 404: Penolakan ditolak ✨'
+            ];
+            btn.textContent = funnyPhrases[shyCount % funnyPhrases.length];
+            shyCount++;
+
+            const randomX = (Math.random() - 0.5) * 90;
+            const randomY = (Math.random() - 0.5) * 45;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function acceptConfession() {
+            localStorage.setItem('official_couple_accepted', 'true');
+            goToStep(5);
+            celebrateConfetti();
+            setTimeout(celebrateConfetti, 800);
+            showToast('💍 Resmi! Selamat Ulang Tahun & Hari Pertama Kita!');
+        }
+
+        function resetDemo() {
+            localStorage.removeItem('official_couple_accepted');
+            moodScore = 15;
+            candleBlown = false;
+            document.getElementById('mood-bar').style.width = '15%';
+            document.getElementById('mood-percent').textContent = '15% (Butuh Asupan Senyum)';
+            document.getElementById('candle-flame').classList.remove('out');
+            document.getElementById('btn-to-confession').style.display = 'none';
+            goToStep(1);
+        }
+
+        /* ==========================================
+           5. WEB AUDIO MUSIC BOX (HAPPY BIRTHDAY)
+        ========================================== */
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimer = null;
+
+        const notes = [
+            {f: 261.63, d: 0.35}, {f: 261.63, d: 0.35}, {f: 293.66, d: 0.7},
+            {f: 261.63, d: 0.7}, {f: 349.23, d: 0.7}, {f: 329.63, d: 1.2},
+            {f: 261.63, d: 0.35}, {f: 261.63, d: 0.35}, {f: 293.66, d: 0.7},
+            {f: 261.63, d: 0.7}, {f: 392.00, d: 0.7}, {f: 349.23, d: 1.2},
+            {f: 261.63, d: 0.35}, {f: 261.63, d: 0.35}, {f: 523.25, d: 0.7},
+            {f: 440.00, d: 0.7}, {f: 349.23, d: 0.7}, {f: 329.63, d: 0.7}, {f: 293.66, d: 1.2},
+            {f: 466.16, d: 0.35}, {f: 466.16, d: 0.35}, {f: 440.00, d: 0.7},
+            {f: 349.23, d: 0.7}, {f: 392.00, d: 0.7}, {f: 349.23, d: 1.4}
+        ];
+
+        function playTone(freq, duration) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function loopMelody(index = 0) {
+            if (!isPlaying) return;
+            const note = notes[index];
+            playTone(note.f, note.d);
+            const nextIndex = (index + 1) % notes.length;
+            const pause = nextIndex === 0 ? 1500 : note.d * 780;
+            melodyTimer = setTimeout(() => loopMelody(nextIndex), pause);
+        }
+
+        function toggleMusic() {
+            const label = document.getElementById('music-label');
+            const icon = document.getElementById('music-icon');
+            if (isPlaying) {
+                isPlaying = false;
+                clearTimeout(melodyTimer);
+                label.textContent = 'Putar Musik Box';
+                icon.textContent = '🔇';
+            } else {
+                isPlaying = true;
+                label.textContent = 'Musik Box Aktif';
+                icon.textContent = '🎶';
+                loopMelody(0);
+            }
+        }
+
+        /* ==========================================
+           6. GOLD PETALS & CONFETTI PARTICLE ENGINE
+        ========================================== */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 42; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 3.5 + 1.5,
+                dx: (Math.random() - 0.5) * 0.6,
+                dy: Math.random() * 0.8 + 0.3,
+                color: Math.random() > 0.3 ? 'rgba(229, 193, 88, 0.55)' : 'rgba(255, 117, 151, 0.5)',
+                burst: false
+            });
+        }
+
+        function celebrateConfetti() {
+            const colors = ['#e5c158', '#ff7597', '#fff0b8', '#7ef29d', '#ffffff'];
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    r: Math.random() * 5 + 2.5,
+                    dx: (Math.random() - 0.5) * 11,
+                    dy: (Math.random() - 0.7) * 11,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    burst: true,
+                    life: 110
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+
+                p.x += p.dx;
+                p.y += p.dy;
+
+                if (p.burst) {
+                    p.dy += 0.18;
+                    p.life--;
+                    if (p.life <= 0) particles.splice(i, 1);
+                } else {
+                    if (p.y > canvas.height) p.y = -10;
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.x < 0) p.x = canvas.width;
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+
+</html>
